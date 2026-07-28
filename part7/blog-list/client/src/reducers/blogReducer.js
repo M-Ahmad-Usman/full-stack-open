@@ -9,6 +9,12 @@ const blogSlice = createSlice({
     initializeBlogs(state, action) {
       return action.payload.blogs
     },
+    initializeBlogComments(state, action) {
+      const blog = state.find(
+        (blog) => blog.id === action.payload.commentBlogId,
+      )
+      if (blog) blog.comments = action.payload.comments
+    },
     addBlog(state, action) {
       return state.concat(action.payload.blog)
     },
@@ -25,7 +31,7 @@ const blogSlice = createSlice({
       state[dislikeBlogIdx].likes -= 1
     },
     removeBlog(state, action) {
-      state.filter((blog) => blog.id !== action.payload.removeBlogId)
+      return state.filter((blog) => blog.id !== action.payload.removeBlogId)
     },
   },
 })
@@ -33,6 +39,23 @@ const blogSlice = createSlice({
 export const initializeBlogs = () => async (dispatch) => {
   const blogs = await blogService.getAll()
   dispatch(blogSlice.actions.initializeBlogs({ blogs }))
+}
+
+export const initializeBlogComments = (blogId) => async (dispatch) => {
+  try {
+    const comments = (await blogService.getComments(blogId)).map((comment) => {
+      return { id: comment.id, text: comment.text }
+    })
+    dispatch(
+      blogSlice.actions.initializeBlogComments({
+        commentBlogId: blogId,
+        comments,
+      }),
+    )
+  }
+  catch(e) {
+    console.log(e)
+  }
 }
 
 export const addBlog = (blog) => async (dispatch) => {

@@ -12,6 +12,11 @@ const getAll = () => {
   return request.then((response) => response.data)
 }
 
+const getComments = (blogId) => {
+  const request = axios.get(baseUrl + `/${blogId}/comments`)
+  return request.then((response) => response.data)
+}
+
 const create = async (blog) => {
   const config = {
     headers: { Authorization: token },
@@ -41,6 +46,7 @@ const removeBlog = async (removeBlogId) => {
 
 export default {
   getAll,
+  getComments,
   setToken,
   create,
   removeBlog,
