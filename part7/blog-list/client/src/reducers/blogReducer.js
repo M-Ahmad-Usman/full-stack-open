@@ -15,6 +15,11 @@ const blogSlice = createSlice({
       )
       if (blog) blog.comments = action.payload.comments
     },
+    addComment(state, action) {
+      const { comment } = action.payload
+      const blog = state.find((blog) => blog.id === comment.blogId)
+      if (blog) blog.comments.push({ id: comment.id, text: comment.text })
+    },
     addBlog(state, action) {
       return state.concat(action.payload.blog)
     },
@@ -52,14 +57,13 @@ export const initializeBlogComments = (blogId) => async (dispatch) => {
         comments,
       }),
     )
-  }
-  catch(e) {
+  } catch (e) {
     console.log(e)
   }
 }
 
 export const addBlog = (blog) => async (dispatch) => {
-  const addedBlog = await blogService.create(blog)
+  const addedBlog = await blogService.createBlog(blog)
   dispatch(blogSlice.actions.addBlog({ blog: addedBlog }))
 }
 
@@ -105,6 +109,11 @@ export const removeBlog = (removeBlogId) => async (dispatch) => {
       type: 'success',
     }),
   )
+}
+
+export const addComment = (comment) => async (dispatch) => {
+  const savedComment = await blogService.createComment(comment)
+  dispatch(blogSlice.actions.addComment({ comment: savedComment }))
 }
 
 export default blogSlice.reducer

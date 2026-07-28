@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   Typography,
+  TextField,
 } from '@mui/material'
 import { useMatch, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
@@ -14,11 +15,17 @@ import {
   likeBlog,
   removeBlog,
   initializeBlogComments,
+  addComment,
 } from '../reducers/blogReducer'
+import useField from '../hooks/useField'
+import { getInputFields } from '../hooks/useField'
 
 const Blog = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+
+  const commentField = useField('Add Comment')
+
   const match = useMatch('/blogs/:id')
 
   const blog = useSelector((state) =>
@@ -94,6 +101,21 @@ const Blog = () => {
       </Card>
 
       <h2>Comments</h2>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault()
+          const comment = { text: commentField.value.trim(), blogId: blog.id }
+          dispatch(addComment(comment))
+          commentField.reset()
+        }}
+      >
+        <Stack direction={'row'} spacing={2}>
+          <TextField required {...getInputFields(commentField)} />
+          <Button type="submit" variant="contained">
+            Add Comment
+          </Button>
+        </Stack>
+      </form>
       <ul>
         {blog.comments &&
           blog.comments.map((comment) => (

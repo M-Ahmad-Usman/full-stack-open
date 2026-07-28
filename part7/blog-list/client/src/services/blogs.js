@@ -17,13 +17,21 @@ const getComments = (blogId) => {
   return request.then((response) => response.data)
 }
 
-const create = async (blog) => {
+const createBlog = async (blog) => {
   const config = {
     headers: { Authorization: token },
   }
 
   const { data: createdBlog } = await axios.post(baseUrl, blog, config)
   return createdBlog
+}
+
+const createComment = async (comment) => {
+  const response = await axios.post(baseUrl + `/${comment.blogId}/comments`, {
+    text: comment.text,
+  })
+
+  return response.data
 }
 
 const likeBlog = async (likeBlogId) => {
@@ -48,7 +56,8 @@ export default {
   getAll,
   getComments,
   setToken,
-  create,
+  createBlog,
   removeBlog,
   likeBlog,
+  createComment,
 }
