@@ -1,5 +1,6 @@
 const blogRouter = require('express').Router()
 const Blog = require('../models/blog')
+const Comment = require('../models/comment')
 const middleware = require('../utils/middleware')
 const User = require('../models/user')
 
@@ -159,6 +160,30 @@ blogRouter.patch('/like/:id', async (request, response) => {
   blog.likes++
   await blog.save()
   return response.status(200).json(blog)
+})
+
+blogRouter.post(
+  '/:id/comments',
+  verifyContentType,
+  async (request, response) => {
+    const { text } = request.body
+    const blogId = request.params.id
+
+    if (text.trim() === '')
+      return response.status(400).json({ error: 'A comment cannot be empty' })
+
+    const comment = new Comment({ text, blogId })
+    const savedComment = await comment.save()
+
+    return response.status(201).json(savedComment)
+  }
+)
+
+blogRouter.get('/:id/comments', async (request, response) => {
+  const blogId = request.params.id
+  const comments = await Comment.find({ blogId })
+
+  return response.status(200).json(comments)
 })
 
 module.exports = blogRouter
