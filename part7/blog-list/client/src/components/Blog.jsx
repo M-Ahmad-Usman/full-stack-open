@@ -36,7 +36,7 @@ const Blog = () => {
 
   useEffect(() => {
     if (blog?.id) dispatch(initializeBlogComments(match.params.id))
-  }, [blog?.id])
+  }, [dispatch, match.params.id, blog?.id])
 
   function removeBlogHandler(blogToDelete) {
     const confirmDelete = confirm(

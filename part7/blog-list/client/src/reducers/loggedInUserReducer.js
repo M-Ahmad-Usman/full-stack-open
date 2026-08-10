@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 import blogService from '../services/blogs'
 import loginService from '../services/login'
 import persistentUserService from '../services/persistentUser'
+import { renderNotification } from './notificationReducer'
 
 const loggedInUserSlice = createSlice({
   name: 'loggedInUser',
@@ -14,7 +15,7 @@ const loggedInUserSlice = createSlice({
     setLoggedInUser(state, action) {
       return action.payload.loggedInUser
     },
-    removeLoggedInUser(state, action) {
+    removeLoggedInUser() {
       return { name: undefined, username: undefined, accessToken: undefined }
     },
   },
@@ -26,7 +27,8 @@ export const loginUser = (user, navigate) => async (dispatch) => {
     dispatch(loggedInUserSlice.actions.setLoggedInUser({ loggedInUser }))
     persistentUserService.saveUser(loggedInUser)
     blogService.setToken(loggedInUser.accessToken)
-  } catch (e) {
+    navigate('/')
+  } catch {
     dispatch(
       renderNotification(
         { message: 'Invalid Credentials', type: 'error' },
@@ -34,7 +36,6 @@ export const loginUser = (user, navigate) => async (dispatch) => {
       ),
     )
   }
-  navigate('/')
 }
 
 export const logoutUser = () => async (dispatch) => {
