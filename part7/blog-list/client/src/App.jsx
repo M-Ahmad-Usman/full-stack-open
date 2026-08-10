@@ -1,5 +1,5 @@
-import { Routes, Route, Link, useNavigate } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { Routes, Route, Link } from 'react-router-dom'
+import { useEffect } from 'react'
 import { Button, Container, AppBar } from '@mui/material'
 import { useDispatch, useSelector } from 'react-redux'
 import Toolbar from '@mui/material/Toolbar'
@@ -15,7 +15,6 @@ import Notification from './components/Notification'
 import ErrorBoundary from './components/ErrorBoundary'
 
 // Services
-import loginService from './services/login'
 import blogService from './services/blogs'
 import persistentUserService from './services/persistentUser'
 
@@ -23,14 +22,11 @@ import persistentUserService from './services/persistentUser'
 import { setLoggedInUser } from './reducers/loggedInUserReducer'
 
 // Thunks
-import { renderNotification } from './reducers/notificationReducer'
-import { initializeBlogs, addBlog } from './reducers/blogReducer'
+import { initializeBlogs } from './reducers/blogReducer'
 import { logoutUser } from './reducers/loggedInUserReducer'
 
 const App = () => {
   const dispatch = useDispatch()
-
-  const navigate = useNavigate()
 
   useEffect(() => {
     dispatch(initializeBlogs())
@@ -39,10 +35,10 @@ const App = () => {
   useEffect(() => {
     const user = persistentUserService.getUser()
     if (user.username !== undefined) {
-      dispatch(setLoggedInUser({ loggedInUser }))
-      blogService.setToken(loggedInUser.accessToken)
+      dispatch(setLoggedInUser({ loggedInUser: user }))
+      blogService.setToken(user.accessToken)
     }
-  }, [])
+  }, [dispatch])
 
   const loggedInUser = useSelector((state) => state.loggedInUser)
   const isUserLoggedIn = loggedInUser.username ? true : false
