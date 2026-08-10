@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import {
+  Card,
   CardContent,
-  Link,
   Stack,
   Button,
-  Card,
   Typography,
   TextField,
+  Box,
+  Link as MuiLink,
 } from '@mui/material'
 import { useMatch, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
@@ -49,50 +50,35 @@ const Blog = () => {
     navigate('/')
   }
 
-  if (!blog) return <div>Blog not found</div>
+  if (!blog) return <Typography color="text.secondary">Blog not found.</Typography>
 
   const isUserLoggedIn = !!loggedInUser.username
 
   return (
-    <>
-      <Card variant="elevation" sx={{ maxWidth: '300px', margin: '16px 0px' }}>
+    <Box>
+      <Card variant="outlined" sx={{ mb: 3 }}>
         <CardContent>
-          <Stack>
-            <Typography
-              variant="h1"
-              sx={{ fontSize: '1.5rem', margin: '8px 0px' }}
-            >
-              {blog.title}
-            </Typography>
-            <Typography>by {blog.author}</Typography>
-            <Typography component={Link}>{blog.url}</Typography>
-            <Typography sx={{ color: 'text.secondary' }}>
-              Added by {blog.user.username}
-            </Typography>
-          </Stack>
+          <Typography variant="h5" sx={{ mb: 1 }}>
+            {blog.title}
+          </Typography>
+          <Typography color="text.secondary" sx={{ mb: 1 }}>
+            by {blog.author}
+          </Typography>
+          <MuiLink href={blog.url} target="_blank" rel="noreferrer" underline="hover">
+            {blog.url}
+          </MuiLink>
+          <Typography sx={{ mt: 1 }}>
+            {blog.likes} likes • added by {blog.user.username}
+          </Typography>
 
-          <Stack
-            direction="row"
-            spacing={1}
-            sx={{ marginTop: '12px', alignItems: 'center' }}
-          >
-            <Typography>{blog.likes} likes</Typography>
-            {/* Show like button to authenticated users */}
+          <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
             {isUserLoggedIn && (
-              <Button
-                variant="outlined"
-                onClick={() => dispatch(likeBlog(blog.id))}
-              >
+              <Button variant="contained" onClick={() => dispatch(likeBlog(blog.id))}>
                 Like
               </Button>
             )}
-            {/* Show remove button to blog owners */}
             {isUserLoggedIn && loggedInUser.username === blog.user.username && (
-              <Button
-                variant="outlined"
-                color="error"
-                onClick={() => removeBlogHandler(blog)}
-              >
+              <Button variant="outlined" color="error" onClick={() => removeBlogHandler(blog)}>
                 Remove
               </Button>
             )}
@@ -100,7 +86,9 @@ const Blog = () => {
         </CardContent>
       </Card>
 
-      <h2>Comments</h2>
+      <Typography variant="h6" sx={{ mb: 1 }}>
+        Comments
+      </Typography>
       <form
         onSubmit={(event) => {
           event.preventDefault()
@@ -109,20 +97,26 @@ const Blog = () => {
           commentField.reset()
         }}
       >
-        <Stack direction={'row'} spacing={2}>
-          <TextField required {...getInputFields(commentField)} />
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 2 }}>
+          <TextField required {...getInputFields(commentField)} fullWidth />
           <Button type="submit" variant="contained">
             Add Comment
           </Button>
         </Stack>
       </form>
-      <ul>
-        {blog.comments &&
-          blog.comments.map((comment) => (
-            <li key={comment.id}>{comment.text}</li>
+
+      {blog.comments && blog.comments.length > 0 ? (
+        <Stack spacing={1}>
+          {blog.comments.map((comment) => (
+            <Typography key={comment.id} sx={{ p: 1, bgcolor: 'grey.100' }}>
+              {comment.text}
+            </Typography>
           ))}
-      </ul>
-    </>
+        </Stack>
+      ) : (
+        <Typography color="text.secondary">No comments yet.</Typography>
+      )}
+    </Box>
   )
 }
 

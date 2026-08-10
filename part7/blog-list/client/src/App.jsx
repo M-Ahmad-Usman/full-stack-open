@@ -1,8 +1,7 @@
 import { Routes, Route, Link } from 'react-router-dom'
 import { useEffect } from 'react'
-import { Button, Container, AppBar } from '@mui/material'
+import { Button, Container, AppBar, Toolbar, Box, Typography } from '@mui/material'
 import { useDispatch, useSelector } from 'react-redux'
-import Toolbar from '@mui/material/Toolbar'
 
 // Components
 import Blog from './components/Blog'
@@ -42,46 +41,50 @@ const App = () => {
 
   const loggedInUser = useSelector((state) => state.loggedInUser)
   const isUserLoggedIn = loggedInUser.username ? true : false
-  const style = { '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } }
-
   return (
-    <Container>
-      <AppBar position="static">
-        <Toolbar style={{ display: 'flex' }}>
-          <Button color="inherit" component={Link} to="/" sx={style}>
+    <Container maxWidth="md" sx={{ pb: 4 }}>
+      <AppBar
+        position="static"
+        elevation={0}
+        sx={{
+          mb: 2,
+          borderRadius: 2,
+          background: 'linear-gradient(90deg, #2563eb 0%, #3b82f6 100%)',
+          boxShadow: '0 8px 24px rgba(37, 99, 235, 0.2)',
+        }}
+      >
+        <Toolbar sx={{ px: 2, gap: 1 }}>
+          <Button component={Link} to="/" color="inherit" sx={{ color: 'white', fontWeight: 700 }}>
             Blog App
           </Button>
-          <Button
-            color="inherit"
-            component={Link}
-            to="/"
-            sx={{ style, marginLeft: 'auto' }}
-          >
+          <Box sx={{ flexGrow: 1 }} />
+          <Button component={Link} to="/" color="inherit" sx={{ color: 'white' }}>
             blogs
           </Button>
-          <Button color="inherit" component={Link} to="/users" sx={style}>
+          <Button component={Link} to="/users" color="inherit" sx={{ color: 'white' }}>
             users
           </Button>
           {isUserLoggedIn && (
-            <Button color="inherit" component={Link} to="/create" sx={style}>
+            <Button component={Link} to="/create" color="inherit" sx={{ color: 'white' }}>
               new blog
             </Button>
           )}
           {isUserLoggedIn ? (
-            <Button color="inherit" onClick={() => dispatch(logoutUser())}>
+            <Button onClick={() => dispatch(logoutUser())} color="inherit" sx={{ color: 'white' }}>
               logout
             </Button>
           ) : (
-            <Button color="inherit" component={Link} to="/login" sx={style}>
+            <Button component={Link} to="/login" color="inherit" sx={{ color: 'white' }}>
               login
             </Button>
           )}
         </Toolbar>
       </AppBar>
+
       {isUserLoggedIn && (
-        <div style={{ margin: '8px 0px' }}>
+        <Typography sx={{ mb: 2, color: 'text.secondary' }}>
           {loggedInUser.username} logged in
-        </div>
+        </Typography>
       )}
 
       <Notification />
@@ -94,15 +97,15 @@ const App = () => {
             path="/create"
             element={<BlogForm createBlog={blogService.create} />}
           />
-          <Route path='/users' element={<UserList />} />
-          <Route path='/users/:name' element={<User />} />
+          <Route path="/users" element={<UserList />} />
+          <Route path="/users/:name" element={<User />} />
           <Route path="/login" element={<LoginForm />} />
           <Route
             path="*"
             element={
-              <p style={{ fontWeight: 'bold', fontSize: '2rem' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: '2rem' }}>
                 404 - Page not found
-              </p>
+              </Typography>
             }
           />
         </Routes>

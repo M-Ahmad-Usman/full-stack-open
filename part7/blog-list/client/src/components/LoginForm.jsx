@@ -1,4 +1,4 @@
-import { TextField, Button, Stack } from '@mui/material'
+import { TextField, Button, Stack, Typography, Box } from '@mui/material'
 import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { renderNotification } from '../reducers/notificationReducer'
@@ -56,15 +56,20 @@ const LoginForm = () => {
   }
 
   return (
-    <form id="login-form" style={{ margin: '12px 4px' }} onSubmit={handleLogin}>
-      <Stack spacing={1} sx={{ maxWidth: '320px', padding: '4px' }}>
-        <TextField required {...getInputFields(usernameField)} />
-        <TextField required {...getInputFields(passwordField)} />
-        <Button type="submit" variant="contained">
-          Login
-        </Button>
-      </Stack>
-    </form>
+    <Box sx={{ maxWidth: '420px' }}>
+      <Typography variant="h5" sx={{ mb: 2 }}>
+        Sign in
+      </Typography>
+      <form id="login-form" onSubmit={handleLogin}>
+        <Stack spacing={1.5}>
+          <TextField required {...getInputFields(usernameField)} />
+          <TextField required {...getInputFields(passwordField)} />
+          <Button type="submit" variant="contained">
+            Login
+          </Button>
+        </Stack>
+      </form>
+    </Box>
   )
 }
 

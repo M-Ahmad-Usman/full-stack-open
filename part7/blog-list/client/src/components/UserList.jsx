@@ -5,6 +5,7 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  Typography,
 } from '@mui/material'
 import Paper from '@mui/material/Paper'
 import { useSelector, useDispatch } from 'react-redux'
@@ -23,18 +24,22 @@ const UserList = () => {
 
   const users = useSelector((state) => state.users)
 
-  if (!users) return <p>No users currently exists</p>
+  if (!users || users.length === 0) {
+    return <Typography color="text.secondary">No users currently exist.</Typography>
+  }
 
   return (
     <>
-      <h1>Users</h1>
-      <TableContainer component={Paper}>
+      <Typography variant="h5" sx={{ mb: 2 }}>
+        Users
+      </Typography>
+      <TableContainer component={Paper} variant="outlined">
         <Table aria-label="Users with their blogs">
           <TableHead>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold' }}>Name</TableCell>
-              <TableCell sx={{ fontWeight: 'bold' }}>Username</TableCell>
-              <TableCell sx={{ fontWeight: 'bold' }}>Blogs Created</TableCell>
+              <TableCell>Name</TableCell>
+              <TableCell>Username</TableCell>
+              <TableCell>Blogs Created</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>

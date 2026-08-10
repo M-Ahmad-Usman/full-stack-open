@@ -1,4 +1,4 @@
-import { TextField, Button, Stack } from '@mui/material'
+import { TextField, Button, Stack, Typography, Box } from '@mui/material'
 import { useDispatch } from 'react-redux'
 
 // Thunks
@@ -63,12 +63,13 @@ const BlogForm = () => {
     navigate('/')
   }
 
-  const margin = { margin: '12px 4px' }
-
   return (
-    <div style={margin}>
+    <Box sx={{ maxWidth: '420px' }}>
+      <Typography variant="h5" sx={{ mb: 2 }}>
+        Create a new blog
+      </Typography>
       <form onSubmit={handleBlogSubmit}>
-        <Stack spacing={1} sx={{ maxWidth: '320px', padding: '4px' }}>
+        <Stack spacing={1.5}>
           <TextField required {...getInputFields(titleField)} />
           <TextField required {...getInputFields(authorField)} />
           <TextField required {...getInputFields(urlField)} />
@@ -78,7 +79,7 @@ const BlogForm = () => {
           </Button>
         </Stack>
       </form>
-    </div>
+    </Box>
   )
 }
 
